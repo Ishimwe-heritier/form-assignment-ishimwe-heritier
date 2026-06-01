@@ -30,6 +30,29 @@
         </select><br><br>
 
         <button type="submit">Register Book</button>
+        <button type="button" id="randomBtn">Random Book Suggestion</button>
     </form>
+
+    <script>
+        const books = [
+            { title: "To Kill a Mockingbird", author: "Harper Lee", genre: "Fiction" },
+            { title: "1984", author: "George Orwell", genre: "Science Fiction" },
+            { title: "The Great Gatsby", author: "F. Scott Fitzgerald", genre: "Fiction" },
+            { title: "Pride and Prejudice", author: "Jane Austen", genre: "Romance" },
+            { title: "The Hobbit", author: "J.R.R. Tolkien", genre: "Fantasy" },
+            { title: "The Da Vinci Code", author: "Dan Brown", genre: "Mystery" },
+            { title: "The Alchemist", author: "Paulo Coelho", genre: "Fiction" },
+            { title: "Sapiens", author: "Yuval Noah Harari", genre: "History" },
+            { title: "Becoming", author: "Michelle Obama", genre: "Biography" },
+            { title: "The Catcher in the Rye", author: "J.D. Salinger", genre: "Fiction" }
+        ];
+
+        document.getElementById('randomBtn').addEventListener('click', function () {
+            const random = books[Math.floor(Math.random() * books.length)];
+            document.getElementById('title').value = random.title;
+            document.getElementById('author').value = random.author;
+            document.getElementById('genre').value = random.genre;
+        });
+    </script>
 </body>
 </html>
